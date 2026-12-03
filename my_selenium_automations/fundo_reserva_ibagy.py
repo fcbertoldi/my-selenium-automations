@@ -122,9 +122,11 @@ def main():
 
     fundo_valor = args.fundo_reserva_valor
     if fundo_valor is None:
-        fundo_valor = _parsear_fundo_de_reserva(
-            args.boleto
-        )
+        try:
+            fundo_valor = _parsear_fundo_de_reserva(args.boleto)
+        except Exception:
+            fundo_valor = _parsear_fundo_de_reserva(args.comprovante)
+            args.boleto, args.comprovante = args.comprovante, args.boleto
 
     if fundo_valor is None:
         print("Não foi possível achar valor de reserva")
